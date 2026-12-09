@@ -25,6 +25,7 @@
 #import "HIFunction.h"
 #import "HIData.h"
 #import "HIAnimationOptionsObject.h"
+#import "HIDataGrouping.h"
 
 
 /**
@@ -614,6 +615,10 @@ An array defining zones within a series. Zones can be applied to the X axis, Y a
 * [Color zones](https://jsfiddle.net/gh/get/library/pure/highcharts/highcharts/tree/master/samples/highcharts/series/color-zones-simple/)
 */
 @property(nonatomic, readwrite) NSArray <HIZones *> *zones;
+/**
+Options for the series data grouping. The data grouping is done by grouping the data points into a number of groups, and then replacing each group with a single point. When `dataGrouping.enabled` is `false`, the series renders every supplied point without grouping, which is required when the axis is ordinal and the point count must be preserved.
+*/
+@property(nonatomic, readwrite) HIDataGrouping *dataGrouping;
 /**
 On datetime series, this allows for setting the `pointInterval` to irregular time units, `day`, `month` and `year`. A day is usually the same as 24 hours, but `pointIntervalUnit` also takes the DST crossover into consideration when dealing with local time. Combine this option with `pointInterval` to draw weeks, quarters, 6 months, 10 years etc. Please note that this options applies to the _series data_, not the interval of the axis ticks, which is independent.
 

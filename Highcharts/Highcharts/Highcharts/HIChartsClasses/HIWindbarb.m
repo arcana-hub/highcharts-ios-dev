@@ -21,7 +21,6 @@
 	copyWindbarb.yOffset = [self.yOffset copyWithZone: zone];
 	copyWindbarb.states = [self.states copyWithZone: zone];
 	copyWindbarb.colorKey = [self.colorKey copyWithZone: zone];
-	copyWindbarb.dataGrouping = [self.dataGrouping copyWithZone: zone];
 	copyWindbarb.lineWidth = [self.lineWidth copyWithZone: zone];
 	copyWindbarb.xOffset = [self.xOffset copyWithZone: zone];
 	copyWindbarb.pointPadding = [self.pointPadding copyWithZone: zone];
@@ -115,9 +114,6 @@
 	if (self.yOffset) {
 		params[@"yOffset"] = self.yOffset;
 	}
-	if (self.dataGrouping) {
-		params[@"dataGrouping"] = [self.dataGrouping getParams];
-	}
 	if (self.xOffset) {
 		params[@"xOffset"] = self.xOffset;
 	}
@@ -199,11 +195,6 @@
 	[self updateNSObject:oldValue newValue:yOffset propertyName:@"yOffset"];
 }
 
--(void)setDataGrouping:(HIDataGrouping *)dataGrouping {
-	HIDataGrouping *oldValue = _dataGrouping;
-	_dataGrouping = dataGrouping;
-	[self updateHIObject:oldValue newValue:dataGrouping propertyName:@"dataGrouping"];
-}
 
 -(void)setXOffset:(NSNumber *)xOffset {
 	NSNumber *oldValue = _xOffset;

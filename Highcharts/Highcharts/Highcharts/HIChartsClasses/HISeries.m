@@ -82,6 +82,7 @@
 	copySeries.zoneAxis = [self.zoneAxis copyWithZone: zone];
 	copySeries.zones = [self.zones copyWithZone: zone];
 	copySeries.pointIntervalUnit = [self.pointIntervalUnit copyWithZone: zone];
+	copySeries.dataGrouping = [self.dataGrouping copyWithZone: zone];
 	copySeries.lineWidth = [self.lineWidth copyWithZone: zone];
 	copySeries.crisp = [self.crisp copyWithZone: zone];
 	copySeries.visible = [self.visible copyWithZone: zone];
@@ -344,6 +345,9 @@
 	if (self.pointIntervalUnit) {
 		params[@"pointIntervalUnit"] = self.pointIntervalUnit;
 	}
+	if (self.dataGrouping) {
+		params[@"dataGrouping"] = [self.dataGrouping getParams];
+	}
 	if (self.lineWidth) {
 		params[@"lineWidth"] = self.lineWidth;
 	}
@@ -555,6 +559,13 @@
 	_cropThreshold = cropThreshold;
 	[self updateNSObject:oldValue newValue:cropThreshold propertyName:@"cropThreshold"];
 }
+
+-(void)setDataGrouping:(HIDataGrouping *)dataGrouping {
+	HIDataGrouping *oldValue = _dataGrouping;
+	_dataGrouping = dataGrouping;
+	[self updateHIObject:oldValue newValue:dataGrouping propertyName:@"dataGrouping"];
+}
+
 
 -(void)setStates:(HIStates *)states {
 	HIStates *oldValue = _states;
