@@ -85,9 +85,10 @@
 
         NSString *escapedBody = [json substringWithRange:NSMakeRange(bodyStart, terminator - bodyStart - closing.length)];
         NSString *rawBody = nil;
+        // The body is a JSON string fragment, so decoding it needs fragments allowed.
         NSData *bodyData = [[NSString stringWithFormat:@"\"%@\"", escapedBody] dataUsingEncoding:NSUTF8StringEncoding];
         if (bodyData) {
-            id decoded = [NSJSONSerialization JSONObjectWithData:bodyData options:0 error:NULL];
+            id decoded = [NSJSONSerialization JSONObjectWithData:bodyData options:NSJSONReadingFragmentsAllowed error:NULL];
             if ([decoded isKindOfClass:NSString.class]) {
                 rawBody = decoded;
             }
